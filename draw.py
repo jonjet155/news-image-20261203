@@ -620,109 +620,205 @@ def scene_riyadh(cv, x, y, w, h):
         cv.fill_rect(x + dx, y + dy, 4, 4, DARKRED)
     cv.fill_rect(x, y + h - 12, w, 12, SAND)
 
+def scene_delhi(cv, x, y, w, h):
+    cv.fill_rect(x, y, w, h, SKY)
+    cv.circle(x + 172, y + 12, 8, GOLD)
+    # tricolour flag on pole
+    cv.vline(x + 12, y + 6, 40, INK, 2)
+    cv.fill_rect(x + 14, y + 6, 30, 6, (255, 153, 51))
+    cv.fill_rect(x + 14, y + 12, 30, 6, WHITE)
+    cv.fill_rect(x + 14, y + 18, 30, 6, (19, 136, 8))
+    cv.circle(x + 29, y + 15, 3, NAVY)
+    # parliament: circular colonnade + dome
+    cv.fill_rect(x + 56, y + 34, 120, 24, (232, 214, 180))
+    cv.rect(x + 56, y + 34, 120, 24, INK, 2)
+    for cx in range(x + 62, x + 172, 13):
+        cv.vline(cx, y + 38, 16, INK, 2)
+    cv.ellipse(x + 116, y + 34, 30, 14, (200, 170, 120))
+    cv.ellipse(x + 116, y + 34, 30, 14, INK)
+    cv.ellipse(x + 116, y + 36, 26, 11, (200, 170, 120))
+    cv.fill_rect(x + 114, y + 16, 4, 8, INK)
+    cv.circle(x + 116, y + 14, 3, GOLD)
+    cv.fill_rect(x, y + h - 12, w, 12, GREEN)
+
+def scene_nepal(cv, x, y, w, h):
+    cv.fill_rect(x, y, w, h, SKY)
+    # Himalaya peaks with snow caps
+    cv.tri(x + 0, y + 40, x + 70, y + 40, x + 35, y + 8, (150, 160, 170))
+    cv.tri(x + 28, y + 16, x + 42, y + 16, x + 35, y + 8, WHITE)
+    cv.tri(x + 55, y + 40, x + 135, y + 40, x + 95, y + 4, (130, 142, 152))
+    cv.tri(x + 86, y + 14, x + 104, y + 14, x + 95, y + 4, WHITE)
+    cv.tri(x + 120, y + 40, x + 196, y + 40, x + 160, y + 12, (150, 160, 170))
+    cv.tri(x + 152, y + 20, x + 168, y + 20, x + 160, y + 12, WHITE)
+    # flood water
+    cv.fill_rect(x, y + 40, w, 32, (70, 130, 180))
+    cv.fill_rect(x, y + 40, w, 2, INK)
+    # house roof above the water + rescue boat
+    cv.tri(x + 20, y + 40, x + 60, y + 40, x + 40, y + 28, DARKRED)
+    cv.fill_rect(x + 24, y + 40, 32, 8, (200, 170, 120))
+    cv.fill_rect(x + 120, y + 52, 52, 8, (196, 84, 70))
+    cv.rect(x + 120, y + 52, 52, 8, INK, 1)
+    cv.fill_rect(x + 138, y + 44, 4, 8, INK)
+    cv.tri(x + 142, y + 44, x + 156, y + 48, x + 142, y + 52, (240, 220, 180))
+    # rain streaks
+    for rx in (80, 100, 180):
+        cv.line(x + rx, y + 8, x + rx - 3, y + 16, SKY2, 1)
+
+def scene_eisenkot(cv, x, y, w, h):
+    cv.fill_rect(x, y, w, h, (222, 228, 234))
+    # Israeli flag on pole
+    cv.vline(x + 12, y + 6, 40, INK, 2)
+    cv.fill_rect(x + 14, y + 6, 34, 4, NAVY)
+    cv.fill_rect(x + 14, y + 10, 34, 12, WHITE)
+    cv.fill_rect(x + 14, y + 22, 34, 4, NAVY)
+    cv.text(x + 26, y + 11, "*", NAVY, 1, bold=True)
+    # Knesset: white facade + columns + dome
+    cv.fill_rect(x + 62, y + 26, 120, 32, WHITE)
+    cv.rect(x + 62, y + 26, 120, 32, INK, 2)
+    cv.ellipse(x + 122, y + 26, 26, 12, WHITE)
+    cv.ellipse(x + 122, y + 26, 26, 12, INK)
+    cv.ellipse(x + 122, y + 28, 22, 9, WHITE)
+    for cx in range(x + 70, x + 176, 14):
+        cv.vline(cx, y + 32, 22, INK, 2)
+    cv.fill_rect(x, y + h - 12, w, 12, SAND)
+
+def scene_kimhee(cv, x, y, w, h):
+    cv.fill_rect(x, y, w, h, (226, 220, 205))
+    # courthouse steps + columns (left)
+    cv.fill_rect(x + 10, y + 44, 70, 8, WHITE)
+    cv.fill_rect(x + 6, y + 52, 78, 6, LIGHTGREY)
+    for cx in range(x + 16, x + 76, 14):
+        cv.fill_rect(cx, y + 18, 7, 26, WHITE)
+        cv.rect(cx, y + 18, 7, 26, INK, 1)
+    cv.tri(x + 8, y + 18, x + 82, y + 18, x + 45, y + 6, NAVY)
+    # verdict document with big 9
+    cv.fill_rect(x + 96, y + 10, 92, 48, WHITE)
+    cv.rect(x + 96, y + 10, 92, 48, INK, 2)
+    cv.text(x + 102, y + 14, "9", DARKRED, 4, bold=True)
+    cv.text(x + 130, y + 24, "YEARS", INK, 1, bold=True)
+    cv.hline(x + 104, y + 50, 76, GREY, 1)
+    cv.circle(x + 170, y + 46, 5, RED)
+    cv.circle(x + 170, y + 46, 5, INK, fill=False)
+
 # ---------------------------------------------------------------- data
 # (num, tag, headline, summary, source, veracity, scene, panel_bg)
 PANELS_ROW1 = [
     (1, "1 · UKRAINE — WAR",
      "Kyiv toll rises to 25",
-     "Toll across Ukraine hits 25 after Dec 2 strikes; embassies hit, EU condemns.",
+     "Toll across Ukraine hits 25 after Dec 2 strikes; embassies hit.",
      "BBC", "CONFIRMED", scene_kyiv),
     (2, "2 · CHINA — DIPLOMACY",
-     "Kim heads home from China",
-     "After Tianjin, Kim boards the train home from his first state visit to China.",
+     "Kim heads home",
+     "After Tianjin, Kim boards the train home after his China state visit.",
      "Bloomberg", "REPORTED", scene_kim),
-    (3, "3 · U.S. — POLITICS",
-     "Trump urges $1.5T budget",
-     "President urges Congress to approve a record $1.5 trillion military budget.",
-     "Anadolu", "CONFIRMED", scene_trump),
-    (4, "4 · BANGLADESH",
-     "Hasina won't return Dec 16",
-     "Ex-PM won't return Dec 16; aide warns her execution would be shown live.",
+    (3, "3 · BANGLADESH",
+     "Hasina won't return",
+     "Ex-PM won't return Dec 16; aide warns her execution shown live.",
      "ToI", "REPORTED", scene_hasina),
-    (5, "5 · U.S. — NEW YORK",
+    (4, "4 · U.S. — NEW YORK",
      "JFK Terminal 6 opens",
-     "$4.2B terminal opens, first new one since 2008; Terminal 7 closes for good.",
+     "$4.2B terminal opens, first new one since 2008; T7 closes for good.",
      "AeroTime", "CONFIRMED", scene_jfk),
+    (5, "5 · SPACE — NASA",
+     "Earth flyby tonight",
+     "Gravity assist tonight en route to Jupiter; radar tests on flyby.",
+     "ScienceDaily", "REPORTED", scene_clipper),
+    (6, "6 · SYRIA — MIDEAST",
+     "US arms for Syria",
+     "First US arms green light since Assad's fall, backing new govt.",
+     "Reuters", "CONFIRMED", scene_syria),
 ]
 PANELS_ROW2 = [
-    (6, "6 · SPACE — NASA",
-     "Clipper flies by Earth",
-     "Gravity assist tonight en route to Jupiter; radar tests on the flyby.",
-     "ScienceDaily", "REPORTED", scene_clipper),
-    (7, "7 · SYRIA — MIDEAST",
-     "US clears arms for Syria",
-     "First US arms green light since Assad's fall, backing the new government.",
-     "Reuters", "CONFIRMED", scene_syria),
-    (8, "8 · CALIFORNIA — LAW",
+    (7, "7 · CALIFORNIA — LAW",
      "California sues Kalshi",
-     "AG Bonta: the prediction market runs illegal sports gambling in the state.",
+     "AG Bonta: prediction market runs illegal sports gambling in state.",
      "LA Times", "CONFIRMED", scene_kalshi),
-    (9, "9 · SCIENCE — U.S.",
-     "Dire-wolf pups unveiled",
-     "Colossal unveils pups Baer and Ghost; engineered canid pack now numbers five.",
-     "Colossal", "REPORTED", scene_wolves),
-    (10, "10 · U.S. — LAW",
-     "Court clears Hasan execution",
-     "Appeals court lifts block; Army sets Saturday. It has NOT happened yet.",
-     "AP", "CONFIRMED", scene_hasan),
-]
-PANELS_ROW3 = [
-    (11, "11 · FRANCE — ECONOMY",
-     "France poverty at 30-yr high",
+    (8, "8 · U.S. — LAW",
+     "Hasan appeals",
+     "Emergency appeal to Supreme Court; Army says execution is Saturday.",
+     "Reuters", "CONFIRMED", scene_hasan),
+    (9, "9 · FRANCE — ECONOMY",
+     "Poverty at 30-yr high",
      "INSEE: poverty in metropolitan France is the highest since 1996.",
      "INSEE", "OFFICIAL", scene_france),
-    (12, "12 · BOLIVIA — PROTEST",
-     "La Paz tear gas",
-     "Police fire tear gas at drivers on day 3 of the La Paz transport strike.",
+    (10, "10 · BOLIVIA — PROTEST",
+     "Tear gas in La Paz",
+     "Police fire tear gas at drivers on day 3 of La Paz transport strike.",
      "Anadolu", "CONFIRMED", scene_bolivia),
-    (13, "13 · YEMEN — WAR",
-     "Houthi launch pad destroyed",
+    (11, "11 · YEMEN — WAR",
+     "Houthi pad destroyed",
      "Coalition says it destroyed a missile site in Hajjah aimed at Jazan.",
      "Al Arabiya", "REPORTED", scene_yemen),
-    (14, "14 · U.S. — SENATE",
-     "Senate passes Epstein bill",
-     "Second transparency bill heads to Trump after a unanimous Senate vote.",
+    (12, "12 · U.S. — SENATE",
+     "Epstein bill passes",
+     "Second transparency bill heads to Trump after unanimous Senate vote.",
      "NPR", "CONFIRMED", scene_epstein),
-    (15, "15 · SAUDI ARABIA",
-     "Missile debris hits Riyadh",
-     "Debris from a downed Houthi cruise missile hits a tower; four injured.",
+]
+PANELS_ROW3 = [
+    (13, "13 · SAUDI ARABIA",
+     "Debris hits Riyadh",
+     "Debris from a downed Houthi cruise missile hits a tower; 4 injured.",
      "Gulf News", "CONFIRMED", scene_riyadh),
+    (14, "14 · INDIA — PARLIAMENT",
+     "Delimitation passes",
+     "Rajya Sabha approves 177-65 after 16+ hours; women's quota closer.",
+     "Hindu BizLine", "CONFIRMED", scene_delhi),
+    (15, "15 · NEPAL — DISASTER",
+     "Nepal toll 5,366",
+     "3,915 missing from Aug flood declared dead; toll 1,451 to 5,366.",
+     "AFP", "CONFIRMED", scene_nepal),
+    (16, "16 · ISRAEL — POLITICS",
+     "Eisenkot revived",
+     "Six Bennett MPs break ranks, will negotiate directly with Eisenkot.",
+     "Reuters", "CONFIRMED", scene_eisenkot),
+    (17, "17 · SOUTH KOREA — COURT",
+     "Keon Hee gets 9 years",
+     "Top court upholds 5-year term; with earlier 4 years, total is 9.",
+     "Reuters", "CONFIRMED", scene_kimhee),
 ]
 ALSO_ON = [
-    "16 Nov first month over 2C — BBC",
-    "17 Brent $95.53, up 3rd day — Reuters",
-    "18 Mauritania boat toll over 200 — BBC",
-    "19 EU weighs Russia visa curbs",
-    "20 Nvidia counsel vs Huang — CoinDesk",
-    "21 Iran decries Bosnia move — J. Post",
-    "22 Persons with Disabilities Day — UN",
-    "23 Aquatics Day 2: Pallister WR",
-    "24 Iron Man trailer 11am ET — Marvel",
-    "25 Egypt recovers antiquities — Gazette",
-    "26 NZ activists block railway — RNZ",
-    "27 Artificial retina in trials — Asahi",
-    "28 SOHO sun observatory turns 31",
-    "29 Asian stocks set for gains",
-    "30 Thai petrol up 0.75 baht — Nation",
-    "31 Iraq, Iran leaders talk — Al Arabiya",
-    "32 Supreme Abloh box logo — Supreme",
-    "33 Level 4 trucks for Japan — S. Titan",
-    "34 EU Justice Council meets Dec 3-4",
-    "35 Libya Ghani field tenders",
+    "18 Nov first month over 2C — BBC",
+    "19 Brent tops $96, 5 tankers hit — T. Post",
+    "20 Mauritania boat toll 224 — BBC",
+    "21 EU weighs Russia visa curbs",
+    "22 Nvidia counsel vs Huang — CoinDesk",
+    "23 Iran decries Bosnia move — J. Post",
+    "24 Persons with Disabilities Day — UN",
+    "25 Aquatics Day 2: Pallister WR",
+    "26 Aquatics Day 3: Douglass, Marchand WR",
+    "27 Iron Man trailer 11am ET — Marvel",
+    "28 Egypt recovers antiquities — Gazette",
+    "29 NZ activists block railway — RNZ",
+    "30 Artificial retina in trials — Asahi",
+    "31 SOHO sun observatory turns 31",
+    "32 Asian stocks set for gains",
+    "33 Thai petrol up 0.75 baht — Nation",
+    "34 Iraq, Iran leaders talk — Al Arabiya",
+    "35 Supreme Abloh box logo — Supreme",
+    "36 Level 4 trucks for Japan — S. Titan",
+    "37 Gallup: 1 in 3 skipped care — USA Today",
+    "38 Top NK official heads to Russia",
+    "39 Kirby new trailer — Nintendo",
+    "40 Gemini 4 Live launches — Google",
+    "41 Gaza storm floods 20,000 tents",
+    "42 Trump urges $1.5T budget — Anadolu",
+    "43 Dire-wolf pups Baer, Ghost — Colossal",
+    "44 EU Justice Council meets Dec 3-4",
+    "45 Libya Ghani field tenders",
 ]
 DAYPARTS = [
     ("OVERNIGHT", "Kim heads home"),
-    ("MORNING", "Brent $95.53, up 3rd day"),
+    ("MORNING", "Brent tops $96"),
     ("MIDDAY", "Senate passes Epstein bill"),
     ("AFTERNOON", "Riyadh debris, 4 hurt"),
-    ("EVENING", "Court clears Hasan case"),
+    ("EVENING", "Delimitation passes 177-65"),
     ("TONIGHT", "Clipper flyby tonight"),
 ]
 DATE_CHECK = [
     "LEFT OUT ON PURPOSE — they broke before Thursday: UN Lebanon war-crimes report (Dec 2) · Buffett dies (Dec 2) ·",
     "Michael Caine died Dec 1 · 41 elephants, Botswana (Dec 2) · Wallis Annenberg crossing opened Dec 2 · BBC review (Dec 2) ·",
-    "Bassam Hassan extradition (Dec 2) · Tata Sons Air India package (Dec 2) · China space-weapon confirmation (Dec 2) ·",
-    "DR Congo cobalt ban (26 Nov). NOT YET: Hasan execution (Saturday) · Kim's Pyongyang arrival · Iron Man trailer 11am ET · Clipper flyby tonight.",
+    "Bassam Hassan extradition (Dec 2) · Tata Sons Air India package (Dec 2) · China space-weapon confirmation (Dec 2) · DR Congo cobalt ban (26 Nov).",
+    "NOT YET: Hasan execution (Saturday) · Kim's Pyongyang arrival · Iron Man trailer 11am ET · Clipper flyby tonight · US jobless claims (20:30 WIB).",
 ]
 
 PILL = {"OFFICIAL": (NAVY, WHITE), "CONFIRMED": (DARKGREEN, WHITE),
@@ -739,7 +835,18 @@ def draw_panel(cv, x, y, w, h, p, img_h):
     num, tag, head, summ, src, ver, scene = p
     cv.fill_rect(x, y, w, h, PAPER)
     cv.rect(x, y, w, h, INK, 1)
-    scene(cv, x + 1, y + 1, w - 2, img_h)
+    # Scenes are drawn natively 196x72, then blitted scaled into the panel
+    # image area, so 6-across panels (162 wide) keep the art intact.
+    tmp = Canvas(196, 72, PAPER)
+    scene(tmp, 0, 0, 196, 72)
+    for dy in range(img_h):
+        sy = dy * 72 // img_h
+        srow = sy * 196 * 3
+        for dx in range(w - 2):
+            sx = dx * 196 // (w - 2)
+            i = srow + sx * 3
+            cv.px(x + 1 + dx, y + 1 + dy,
+                  (tmp.buf[i], tmp.buf[i + 1], tmp.buf[i + 2]))
     cv.hline(x, y + img_h + 1, w, INK, 1)
     ty = y + img_h + 6
     cv.text(x + 6, ty, tag, RED, 1, bold=True)
@@ -756,7 +863,7 @@ def draw_panel(cv, x, y, w, h, p, img_h):
         cv.text(x + 6, sy, ln, BODY, 1)
         sy += 10
     syy = y + h - 14
-    cv.text(x + 6, syy, "SOURCE: " + src, GREY, 1)
+    cv.text(x + 6, syy, src, GREY, 1)
     pw = len(ver) * 6 + 8
     draw_pill(cv, x + w - 6 - pw, syy - 2, ver)
 
@@ -867,29 +974,33 @@ CONTINENTS = [
 ]
 # (num, dot_lon, dot_lat, disc_lon, disc_lat) — disc centres are explicit
 # lon/lat targets, chosen on land and spread so discs never overlap.
-# US discs are spread across the continent with leader lines to the dots.
+# Discs are verified on land by point-in-polygon over CONTINENTS, and
+# pairwise >=16 px apart (discs are r=8); tight clusters (Delhi / Kathmandu /
+# Dhaka; Syria / Jerusalem / Riyadh) use leader lines to offset discs.
 PINS = [
     (1, 30.5, 50.4, 30.5, 50.4),
     (2, 117.2, 39.1, 117.2, 39.1),
-    (3, -77.0, 38.9, -92, 47),
-    (4, 90.4, 23.8, 90.4, 23.8),
-    (5, -73.8, 40.6, -64, 46),
-    (6, -80.6, 28.4, -86, 32),
-    (7, 36.3, 33.5, 36.3, 33.5),
-    (8, -121.5, 38.6, -122, 48),
-    (9, -96.8, 32.8, -103, 39),
-    (10, -97.8, 31.1, -114, 34),
-    (11, 2.35, 48.85, 2.35, 48.85),
-    (12, -68.1, -16.5, -68.1, -16.5),
-    (13, 43.6, 15.7, 38, 16),
-    (14, -77.0, 38.9, -76, 50),
-    (15, 46.7, 24.6, 47, 27),
+    (3, 90.4, 23.8, 97, 20),
+    (4, -73.8, 40.6, -64, 46),
+    (5, -80.6, 28.4, -86, 32),
+    (6, 36.3, 33.5, 46, 44),
+    (7, -121.5, 38.6, -122, 48),
+    (8, -97.8, 31.1, -110, 30),
+    (9, 2.35, 48.85, 2.35, 48.85),
+    (10, -68.1, -16.5, -68.1, -16.5),
+    (11, 43.6, 15.7, 44, 10),
+    (12, -77.0, 38.9, -76, 50),
+    (13, 46.7, 24.6, 52, 28),
+    (14, 77.2, 28.6, 76, 38),
+    (15, 85.3, 27.7, 90, 35),
+    (16, 36.1, 31.8, 38, 28),
+    (17, 126.3, 37.5, 130, 44),
 ]
 
 def draw_map(cv, x, y, w, h):
     cv.fill_rect(x, y, w, h, PAPER)
     cv.rect(x, y, w, h, INK, 1)
-    cv.text(x + 6, y + 6, "WHERE IT HAPPENED — PINS 1–15", RED, 1, bold=True)
+    cv.text(x + 6, y + 6, "WHERE IT HAPPENED — PINS 1–17", RED, 1, bold=True)
     mx, my = x + 4, y + 18
     mw, mh = w - 8, h - 22
     cv.fill_rect(mx, my, mw, mh, SEA)
@@ -922,16 +1033,16 @@ def build():
     cv = Canvas(W, H, PAPER)
     # top bar
     cv.text(10, 8, "THE WORLD IN ONE DAY", RED, 2, bold=True)
-    cv.text(1024 - 10 - text_w("35 STORIES · 6 CONTINENTS · THU 3 DEC 2026", 1),
-            11, "35 STORIES · 6 CONTINENTS · THU 3 DEC 2026", INK, 1, bold=True)
+    cv.text(1024 - 10 - text_w("45 STORIES · 6 CONTINENTS · THU 3 DEC 2026", 1),
+            11, "45 STORIES · 6 CONTINENTS · THU 3 DEC 2026", INK, 1, bold=True)
     cv.hline(10, 26, 1004, INK, 2)
     # masthead
     cv.text_c(512, 32, "Thursday 3 December 2026", INK, 6, bold=True)
     # deck
-    cv.text_c(512, 80, "Kyiv toll rises to 25; Kim heads home; Senate passes Epstein files bill.",
+    cv.text_c(512, 80, "Kyiv toll 25; Kim heads home; Delimitation passes 177-65; Nepal toll 5,366.",
               BODY, 2)
     # chips row
-    chips = [("35", " STORIES"), ("6", " CONTINENTS"), ("15", " PANELS · 20 ALSO ON")]
+    chips = [("45", " STORIES"), ("6", " CONTINENTS"), ("17", " PANELS · 28 ALSO ON")]
     for i, (num, rest) in enumerate(chips):
         bx = 10 + i * 338
         cv.fill_rect(bx, 100, 328, 22, WHITE)
@@ -951,23 +1062,24 @@ def build():
             cv.vline(cx, 128, 30, INK, 1)
         cv.text(cx + 6, 132, lab, RED, 1, bold=True)
         cv.text(cx + 6, 144, ev, INK, 1)
-    # rows: 3 rows x 5 panels (15 panels)
+    # rows: 6 + 6 + 5 panels (17 panels); row 3 centred (5 x 162 + 4 x 6
+    # gaps = 834, offset 95)
     for i, p in enumerate(PANELS_ROW1):
-        draw_panel(cv, 10 + i * 202, 164, 196, 181, p, 72)
+        draw_panel(cv, 10 + i * 168, 164, 162, 181, p, 72)
     for i, p in enumerate(PANELS_ROW2):
-        draw_panel(cv, 10 + i * 202, 351, 196, 181, p, 72)
+        draw_panel(cv, 10 + i * 168, 351, 162, 181, p, 72)
     for i, p in enumerate(PANELS_ROW3):
-        draw_panel(cv, 10 + i * 202, 538, 196, 181, p, 72)
+        draw_panel(cv, 95 + i * 168, 538, 162, 181, p, 72)
     # bottom row: map + also on
     draw_map(cv, 10, 726, 496, 162)
     ax, ay, aw, ah = 516, 726, 498, 162
     cv.fill_rect(ax, ay, aw, ah, PAPER)
     cv.rect(ax, ay, aw, ah, INK, 1)
-    cv.text(ax + 6, ay + 6, "AND ALSO — STORIES 16–35", RED, 1, bold=True)
+    cv.text(ax + 6, ay + 6, "AND ALSO — STORIES 18–45", RED, 1, bold=True)
     for j, item in enumerate(ALSO_ON):
-        col, row = divmod(j, 10)
+        col, row = divmod(j, 14)
         ix = ax + 6 + col * 246
-        iy = ay + 20 + row * 13
+        iy = ay + 20 + row * 10
         cv.text(ix, iy, item, BODY, 1)
     # date check
     dx, dy, dw, dh = 10, 894, 1004, 68
