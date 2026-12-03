@@ -38,103 +38,106 @@ CREAM2 = (240, 230, 205)
 DARKBLUE = (24, 42, 74)
 NIGHT = (38, 54, 96)
 
-# ---------------------------------------------------------------- 5x7 font
-# Each glyph: 7 rows of 5 bits. Lowercase uses x-height rows 2..6.
-FONT = {}
-def _g(ch, rows):
-    FONT[ch] = rows
+# ---------------------------------------------------------------- stroke font
+# Vector/stroke glyphs (Hershey-simplex style): each glyph is a list of
+# strokes; each stroke a polyline of (x, y) points on a 6x8 grid
+# (x 0..5, y 0..7; lowercase x-height y 2..7, descenders to y 8).
+# Advance is 6*scale; drawn with clean strokes, not filled blocks.
+STROKE = {}
+def _s(ch, strokes):
+    STROKE[ch] = strokes
 
-_g('A', ["01110","10001","10001","11111","10001","10001","10001"])
-_g('B', ["11110","10001","10001","11110","10001","10001","11110"])
-_g('C', ["01110","10001","10000","10000","10000","10001","01110"])
-_g('D', ["11110","10001","10001","10001","10001","10001","11110"])
-_g('E', ["11111","10000","10000","11110","10000","10000","11111"])
-_g('F', ["11111","10000","10000","11110","10000","10000","10000"])
-_g('G', ["01110","10001","10000","10111","10001","10001","01111"])
-_g('H', ["10001","10001","10001","11111","10001","10001","10001"])
-_g('I', ["01110","00100","00100","00100","00100","00100","01110"])
-_g('J', ["00111","00010","00010","00010","00010","10010","01100"])
-_g('K', ["10001","10010","10100","11000","10100","10010","10001"])
-_g('L', ["10000","10000","10000","10000","10000","10000","11111"])
-_g('M', ["10001","11011","10101","10101","10001","10001","10001"])
-_g('N', ["10001","11001","10101","10011","10001","10001","10001"])
-_g('O', ["01110","10001","10001","10001","10001","10001","01110"])
-_g('P', ["11110","10001","10001","11110","10000","10000","10000"])
-_g('Q', ["01110","10001","10001","10001","10101","10010","01101"])
-_g('R', ["11110","10001","10001","11110","10100","10010","10001"])
-_g('S', ["01111","10000","10000","01110","00001","00001","11110"])
-_g('T', ["11111","00100","00100","00100","00100","00100","00100"])
-_g('U', ["10001","10001","10001","10001","10001","10001","01110"])
-_g('V', ["10001","10001","10001","10001","10001","01010","00100"])
-_g('W', ["10001","10001","10001","10101","10101","10101","01010"])
-_g('X', ["10001","10001","01010","00100","01010","10001","10001"])
-_g('Y', ["10001","10001","01010","00100","00100","00100","00100"])
-_g('Z', ["11111","00001","00010","00100","01000","10000","11111"])
-_g('0', ["01110","10001","10011","10101","11001","10001","01110"])
-_g('1', ["00100","01100","00100","00100","00100","00100","01110"])
-_g('2', ["01110","10001","00001","00110","01000","10000","11111"])
-_g('3', ["11111","00010","00100","00010","00001","10001","01110"])
-_g('4', ["00010","00110","01010","10010","11111","00010","00010"])
-_g('5', ["11111","10000","11110","00001","00001","10001","01110"])
-_g('6', ["00110","01000","10000","11110","10001","10001","01110"])
-_g('7', ["11111","00001","00010","00100","01000","01000","01000"])
-_g('8', ["01110","10001","10001","01110","10001","10001","01110"])
-_g('9', ["01110","10001","10001","01111","00001","00010","01100"])
-_g('a', ["00000","00000","01110","00001","01111","10001","01111"])
-_g('b', ["10000","10000","10110","11001","10001","10001","11110"])
-_g('c', ["00000","00000","01110","10000","10000","10001","01110"])
-_g('d', ["00001","00001","01101","10011","10001","10001","01111"])
-_g('e', ["00000","00000","01110","10001","11111","10000","01110"])
-_g('f', ["00110","01001","01000","11110","01000","01000","01000"])
-_g('g', ["00000","01111","10001","10001","01111","00001","01110"])
-_g('h', ["10000","10000","10110","11001","10001","10001","10001"])
-_g('i', ["00100","00000","01100","00100","00100","00100","01110"])
-_g('j', ["00010","00000","00110","00010","00010","00010","00100"])
-_g('k', ["10000","10000","10010","10100","11000","10100","10010"])
-_g('l', ["01100","00100","00100","00100","00100","00100","01110"])
-_g('m', ["00000","00000","11010","10101","10101","10101","10101"])
-_g('n', ["00000","00000","10110","11001","10001","10001","10001"])
-_g('o', ["00000","00000","01110","10001","10001","10001","01110"])
-_g('p', ["00000","00000","10110","11001","10001","11110","10000"])
-_g('q', ["00000","00000","01101","10011","10001","01111","00001"])
-_g('r', ["00000","00000","10110","11001","10000","10000","10000"])
-_g('s', ["00000","00000","01111","10000","01110","00001","11110"])
-_g('t', ["01000","01000","11100","01000","01000","01000","00110"])
-_g('u', ["00000","00000","10001","10001","10001","10011","01101"])
-_g('v', ["00000","00000","10001","10001","10001","01010","00100"])
-_g('w', ["00000","00000","10001","10101","10101","10101","01010"])
-_g('x', ["00000","00000","10001","01010","00100","01010","10001"])
-_g('y', ["00000","00000","10001","10001","01111","00001","01110"])
-_g('z', ["00000","00000","11111","00010","00100","01000","11111"])
-_g(' ', ["00000","00000","00000","00000","00000","00000","00000"])
-_g('.', ["00000","00000","00000","00000","00000","01100","01100"])
-_g(',', ["00000","00000","00000","00000","01100","00100","01000"])
-_g(':', ["00000","01100","01100","00000","01100","01100","00000"])
-_g(';', ["00000","01100","01100","00000","01100","00100","01000"])
-_g('!', ["00100","00100","00100","00100","00100","00000","00100"])
-_g('?', ["01110","10001","00001","00110","00100","00000","00100"])
-_g("'", ["00100","00100","01000","00000","00000","00000","00000"])
-_g('"', ["01010","01010","00000","00000","00000","00000","00000"])
-_g('-', ["00000","00000","00000","01110","00000","00000","00000"])
-_g('(', ["00010","00100","01000","01000","01000","00100","00010"])
-_g(')', ["01000","00100","00010","00010","00010","00100","01000"])
-_g('/', ["00001","00010","00010","00100","01000","01000","10000"])
-_g('%', ["11001","11010","00010","00100","01000","01011","10011"])
-_g('$', ["00100","01111","10100","01110","00101","11110","00100"])
-_g('&', ["01100","10010","10100","01000","10101","10010","01101"])
-_g('+', ["00000","00100","00100","11111","00100","00100","00000"])
-_g('=', ["00000","00000","11111","00000","11111","00000","00000"])
-_g('*', ["00000","10101","01110","11111","01110","10101","00000"])
-_g('#', ["01010","01010","11111","01010","11111","01010","01010"])
-_g('@', ["01110","10001","10111","10101","10110","10000","01110"])
-_g('_', ["00000","00000","00000","00000","00000","00000","11111"])
-_g('<', ["00010","00100","01000","10000","01000","00100","00010"])
-_g('>', ["01000","00100","00010","00001","00010","00100","01000"])
-_g('[', ["01110","01000","01000","01000","01000","01000","01110"])
-_g(']', ["01110","00010","00010","00010","00010","00010","01110"])
-_g('°', ["00100","01010","00100","00000","00000","00000","00000"])
-_g('·', ["00000","00000","00000","01100","01100","00000","00000"])
-_g('•', ["00000","00100","01110","01110","01110","00100","00000"])
+_s('A', [[(0,7),(2,0),(5,7)], [(1,4),(4,4)]])
+_s('B', [[(0,7),(0,0),(4,0),(5,1),(5,2),(4,3),(0,3)], [(0,3),(4,3),(5,4),(5,6),(4,7),(0,7)]])
+_s('C', [[(5,1),(4,0),(1,0),(0,1),(0,6),(1,7),(4,7),(5,6)]])
+_s('D', [[(0,0),(0,7)], [(0,0),(3,0),(5,2),(5,5),(3,7),(0,7)]])
+_s('E', [[(5,0),(0,0),(0,7),(5,7)], [(0,3),(4,3)]])
+_s('F', [[(0,7),(0,0),(5,0)], [(0,3),(4,3)]])
+_s('G', [[(5,1),(4,0),(1,0),(0,1),(0,6),(1,7),(4,7),(5,6),(5,4),(3,4)]])
+_s('H', [[(0,0),(0,7)], [(5,0),(5,7)], [(0,3),(5,3)]])
+_s('I', [[(1,0),(4,0)], [(2,0),(2,7)], [(1,7),(4,7)]])
+_s('J', [[(5,0),(5,6),(4,7),(1,7),(0,6),(0,5)]])
+_s('K', [[(0,0),(0,7)], [(5,0),(0,3)], [(1,4),(5,7)]])
+_s('L', [[(0,0),(0,7),(5,7)]])
+_s('M', [[(0,7),(0,0),(2,4),(5,0),(5,7)]])
+_s('N', [[(0,7),(0,0),(5,7),(5,0)]])
+_s('O', [[(1,0),(4,0),(5,1),(5,6),(4,7),(1,7),(0,6),(0,1),(1,0)]])
+_s('P', [[(0,7),(0,0),(4,0),(5,1),(5,2),(4,3),(0,3)]])
+_s('Q', [[(1,0),(4,0),(5,1),(5,6),(4,7),(1,7),(0,6),(0,1),(1,0)], [(3,5),(5,7)]])
+_s('R', [[(0,7),(0,0),(4,0),(5,1),(5,2),(4,3),(0,3)], [(2,3),(5,7)]])
+_s('S', [[(5,1),(4,0),(1,0),(0,1),(0,3),(1,4),(4,4),(5,5),(5,6),(4,7),(1,7),(0,6)]])
+_s('T', [[(0,0),(5,0)], [(2,0),(2,7)]])
+_s('U', [[(0,0),(0,6),(1,7),(4,7),(5,6),(5,0)]])
+_s('V', [[(0,0),(2,7),(5,0)]])
+_s('W', [[(0,0),(1,7),(3,3),(4,7),(5,0)]])
+_s('X', [[(0,0),(5,7)], [(5,0),(0,7)]])
+_s('Y', [[(0,0),(2,3),(5,0)], [(2,3),(2,7)]])
+_s('Z', [[(0,0),(5,0),(0,7),(5,7)]])
+_s('0', [[(1,0),(4,0),(5,1),(5,6),(4,7),(1,7),(0,6),(0,1),(1,0)]])
+_s('1', [[(1,1),(3,0),(3,7)], [(1,7),(4,7)]])
+_s('2', [[(0,1),(1,0),(4,0),(5,1),(5,3),(0,7),(5,7)]])
+_s('3', [[(0,0),(4,0),(5,1),(4,2),(2,3)], [(2,3),(4,3),(5,4),(5,6),(4,7),(0,7)]])
+_s('4', [[(0,4),(3,0),(3,7)], [(0,4),(5,4)]])
+_s('5', [[(5,0),(0,0),(0,3),(4,3),(5,4),(5,6),(4,7),(1,7),(0,6)]])
+_s('6', [[(5,0),(3,0),(1,1),(0,3),(0,6),(1,7),(4,7),(5,6),(5,4),(4,3),(1,3)]])
+_s('7', [[(0,0),(5,0),(2,7)]])
+_s('8', [[(1,0),(4,0),(5,1),(5,2),(4,3),(1,3),(0,2),(0,1),(1,0)], [(1,3),(4,3),(5,4),(5,6),(4,7),(1,7),(0,6),(0,4),(1,3)]])
+_s('9', [[(4,7),(5,6),(5,1),(4,0),(1,0),(0,1),(0,4),(1,5),(4,5),(5,4)]])
+_s('a', [[(1,3),(4,3),(5,4),(5,6),(4,7),(1,7),(0,6),(0,4),(1,3)], [(5,3),(5,7)]])
+_s('b', [[(0,0),(0,7)], [(0,4),(4,4),(5,5),(4,7),(1,7),(0,6),(0,4)]])
+_s('c', [[(5,3),(4,2),(1,2),(0,3),(0,6),(1,7),(4,7),(5,6)]])
+_s('d', [[(1,3),(4,3),(5,4),(5,6),(4,7),(1,7),(0,6),(0,4),(1,3)], [(5,0),(5,7)]])
+_s('e', [[(5,4),(4,3),(1,3),(0,4),(0,6),(1,7),(4,7),(5,6)], [(0,4),(5,4)]])
+_s('f', [[(4,0),(3,0),(2,1),(2,7)], [(1,3),(4,3)]])
+_s('g', [[(1,3),(4,3),(5,4),(5,6),(4,7),(1,7),(0,6),(0,4),(1,3)], [(5,3),(5,8),(3,8)]])
+_s('h', [[(0,0),(0,7)], [(0,4),(2,3),(4,3),(5,4),(5,7)]])
+_s('i', [[(2,3),(2,7)], [(2,1),(2,1)]])
+_s('j', [[(4,3),(4,7),(3,8),(1,8)], [(4,1),(4,1)]])
+_s('k', [[(0,0),(0,7)], [(4,3),(1,4)], [(2,4),(5,7)]])
+_s('l', [[(2,0),(2,7)], [(1,7),(3,7)]])
+_s('m', [[(0,7),(0,3),(2,2),(3,3),(3,7)], [(3,3),(5,2),(5,7)]])
+_s('n', [[(0,7),(0,3),(2,2),(4,3),(4,7)]])
+_s('o', [[(1,3),(4,3),(5,4),(5,6),(4,7),(1,7),(0,6),(0,4),(1,3)]])
+_s('p', [[(0,3),(0,8)], [(0,4),(4,4),(5,5),(5,6),(4,7),(1,7),(0,6),(0,4)]])
+_s('q', [[(1,3),(4,3),(5,4),(5,6),(4,7),(1,7),(0,6),(0,4),(1,3)], [(5,3),(5,8)]])
+_s('r', [[(0,3),(0,7)], [(0,3),(3,2),(4,3)]])
+_s('s', [[(5,3),(4,2),(1,2),(0,3),(0,4),(1,5),(4,5),(5,6),(4,7),(1,7)]])
+_s('t', [[(2,1),(2,7),(4,7)], [(1,3),(4,3)]])
+_s('u', [[(0,3),(0,6),(1,7),(4,7),(5,6),(5,3)]])
+_s('v', [[(0,3),(2,7),(5,3)]])
+_s('w', [[(0,3),(1,7),(2,4),(3,7),(5,3)]])
+_s('x', [[(0,3),(5,7)], [(5,3),(0,7)]])
+_s('y', [[(0,3),(2,6),(5,3)], [(2,6),(2,8)]])
+_s('z', [[(0,3),(5,3),(0,7),(5,7)]])
+_s(' ', [])
+_s('.', [[(2,6),(3,6)]])
+_s(',', [[(2,6),(3,6)], [(3,6),(2,8)]])
+_s(':', [[(2,1),(3,1)], [(2,5),(3,5)]])
+_s(';', [[(2,1),(3,1)], [(2,5),(3,5)], [(3,5),(2,7)]])
+_s('!', [[(2,0),(2,5)], [(2,6),(3,6)]])
+_s('?', [[(1,1),(2,0),(4,0),(5,1),(5,2),(4,3),(2,3)], [(2,5),(3,5)]])
+_s("'", [[(2,0),(2,2)]])
+_s('"', [[(1,0),(1,2)], [(4,0),(4,2)]])
+_s('-', [[(0,3),(5,3)]])
+_s('(', [[(4,0),(2,2),(2,5),(4,7)]])
+_s(')', [[(1,0),(3,2),(3,5),(1,7)]])
+_s('/', [[(5,0),(0,7)]])
+_s('%', [[(0,0),(1,0),(1,1),(0,1),(0,0)], [(5,0),(0,7)], [(4,6),(5,6),(5,7),(4,7),(4,6)]])
+_s('$', [[(2,0),(2,7)], [(5,1),(4,0),(1,0),(0,1),(0,2),(1,3),(4,3),(5,4),(5,6),(4,7),(1,7),(0,6)]])
+_s('&', [[(4,0),(5,1),(4,2),(1,4),(0,5),(1,7),(4,7),(5,6),(5,5)], [(0,3),(2,2),(4,3)]])
+_s('+', [[(2,1),(2,6)], [(0,3),(5,3)]])
+_s('=', [[(0,2),(5,2)], [(0,5),(5,5)]])
+_s('*', [[(2,0),(2,6)], [(0,2),(5,5)], [(5,2),(0,5)]])
+_s('#', [[(2,0),(1,7)], [(4,0),(3,7)], [(0,2),(5,2)], [(0,5),(5,5)]])
+_s('@', [[(4,1),(5,2),(5,5),(4,6),(2,6),(1,5),(1,2),(2,1),(4,1)], [(3,3),(4,3),(4,5),(3,5)]])
+_s('_', [[(0,7),(5,7)]])
+_s('<', [[(4,0),(1,3),(4,7)]])
+_s('>', [[(1,0),(4,3),(1,7)]])
+_s('[', [[(4,0),(1,0),(1,7),(4,7)]])
+_s(']', [[(1,0),(4,0),(4,7),(1,7)]])
+_s('°', [[(1,0),(2,0),(2,1),(1,1),(1,0)]])
+_s('·', [[(2,3),(3,3)]])
+_s('•', [[(1,3),(3,3),(3,5),(1,5),(1,3)]])
 # Curly / typographic aliases map to the plain glyphs.
 ALIASES = {'’': "'", '‘': "'", '“': '"', '”': '"', '–': '-', '—': '-',
            '×': 'x', '…': '.', 'é': 'e', 'è': 'e', 'ê': 'e', 'à': 'a',
@@ -247,22 +250,29 @@ class Canvas:
             self.fill_rect(x_lo, y, x_hi - x_lo + 1, 1, c)
 
     def text(self, x, y, s, c, scale=1, bold=False):
-        """Draw text at (x,y); top-left of glyph row 0. Returns width."""
+        """Draw stroke-font text at (x,y); top-left of glyph row 0.
+        Returns width. Stroke thickness grows with scale; bold is +1."""
         cx = x
+        t = 1 if scale == 1 else (2 if scale <= 3 else 3)
+        if bold:
+            t += 1
         for ch in s:
             ch = ALIASES.get(ch, ch)
-            rows = FONT.get(ch)
-            if rows is None:
+            strokes = STROKE.get(ch)
+            if strokes is None:
                 cx += 6 * scale
                 continue
-            for r, row in enumerate(rows):
-                for col, bit in enumerate(row):
-                    if bit == '1':
-                        self.fill_rect(cx + col * scale, y + r * scale,
-                                       scale, scale, c)
-                        if bold:
-                            self.fill_rect(cx + col * scale + 1,
-                                           y + r * scale, scale, scale, c)
+            for stroke in strokes:
+                for i in range(len(stroke) - 1):
+                    x0, y0 = stroke[i]
+                    x1, y1 = stroke[i + 1]
+                    self.line(cx + x0 * scale, y + y0 * scale,
+                              cx + x1 * scale, y + y1 * scale, c, t)
+                if len(stroke) == 1:
+                    self.line(cx + stroke[0][0] * scale,
+                              y + stroke[0][1] * scale,
+                              cx + stroke[0][0] * scale,
+                              y + stroke[0][1] * scale, c, t)
             cx += 6 * scale
         return cx - x
 
@@ -293,75 +303,74 @@ def write_png(path, cv):
 
 def scene_kyiv(cv, x, y, w, h):
     cv.fill_rect(x, y, w, h, SKY2)
-    cv.fill_rect(x, y + h - 18, w, 18, GREEN)
-    # skyline
-    for bx, bw, bh, col in [(8, 34, 52, NAVY), (48, 26, 66, DARKBLUE),
-                            (80, 40, 46, NAVY), (126, 30, 70, DARKBLUE),
-                            (162, 36, 50, NAVY), (204, 28, 62, DARKBLUE),
-                            (238, 34, 48, NAVY), (278, 30, 60, DARKBLUE)]:
-        cv.fill_rect(x + bx, y + h - 18 - bh, bw, bh, col)
-        cv.rect(x + bx, y + h - 18 - bh, bw, bh, INK, 1)
+    cv.fill_rect(x, y + h - 14, w, 14, GREEN)
+    # skyline (fits 196-wide panel)
+    for bx, bw, bh, col in [(6, 26, 38, NAVY), (36, 20, 50, DARKBLUE),
+                            (60, 30, 34, NAVY), (94, 22, 54, DARKBLUE),
+                            (120, 28, 40, NAVY), (152, 24, 48, DARKBLUE)]:
+        cv.fill_rect(x + bx, y + h - 14 - bh, bw, bh, col)
+        cv.rect(x + bx, y + h - 14 - bh, bw, bh, INK, 1)
     # windows
-    for bx, bw, bh in [(8, 34, 52), (48, 26, 66), (126, 30, 70), (204, 28, 62)]:
-        for wy in range(y + h - 18 - bh + 6, y + h - 24, 10):
-            for wx in range(x + bx + 5, x + bx + bw - 5, 9):
-                cv.fill_rect(wx, wy, 4, 5, GOLD)
+    for bx, bw, bh in [(6, 26, 38), (36, 20, 50), (94, 22, 54), (152, 24, 48)]:
+        for wy in range(y + h - 14 - bh + 5, y + h - 18, 9):
+            for wx in range(x + bx + 4, x + bx + bw - 4, 8):
+                cv.fill_rect(wx, wy, 3, 4, GOLD)
     # smoke plume over the hit building
-    cv.circle(x + 141, y + 16, 9, LIGHTGREY)
-    cv.circle(x + 150, y + 10, 7, LIGHTGREY)
-    cv.circle(x + 133, y + 22, 7, (150, 150, 145))
-    cv.circle(x + 141, y + 16, 9, INK, fill=False)
+    cv.circle(x + 108, y + 12, 8, LIGHTGREY)
+    cv.circle(x + 116, y + 7, 6, LIGHTGREY)
+    cv.circle(x + 100, y + 17, 6, (150, 150, 145))
+    cv.circle(x + 108, y + 12, 8, INK, fill=False)
     # Ukrainian flag on a pole
-    cv.vline(x + 250, y + 8, 34, INK, 2)
-    cv.fill_rect(x + 252, y + 8, 26, 7, SKY)
-    cv.fill_rect(x + 252, y + 15, 26, 7, GOLD)
+    cv.vline(x + 176, y + 6, 26, INK, 2)
+    cv.fill_rect(x + 178, y + 6, 14, 6, SKY)
+    cv.fill_rect(x + 178, y + 12, 14, 6, GOLD)
 
 def scene_kim(cv, x, y, w, h):
     cv.fill_rect(x, y, w, h, (214, 232, 222))
-    cv.fill_rect(x, y + h - 22, w, 22, SAND)
+    cv.fill_rect(x, y + h - 16, w, 16, SAND)
     # station building with curved roof
-    cv.fill_rect(x + 200, y + 18, 110, 52, (196, 84, 70))
-    cv.fill_rect(x + 196, y + 12, 118, 10, DARKRED)
-    cv.fill_rect(x + 200, y + 70, 110, 6, INK)
-    for wx in range(x + 208, x + 300, 18):
-        cv.fill_rect(wx, y + 30, 10, 26, (255, 236, 180))
+    cv.fill_rect(x + 118, y + 14, 66, 38, (196, 84, 70))
+    cv.fill_rect(x + 115, y + 9, 72, 8, DARKRED)
+    cv.fill_rect(x + 118, y + 52, 66, 5, INK)
+    for wx in range(x + 123, x + 180, 14):
+        cv.fill_rect(wx, y + 22, 8, 20, (255, 236, 180))
     # green train
-    cv.fill_rect(x + 12, y + 44, 168, 30, DARKGREEN)
-    cv.rect(x + 12, y + 44, 168, 30, INK, 2)
-    for wx in range(x + 20, x + 172, 20):
-        cv.fill_rect(wx, y + 50, 12, 12, (220, 240, 200))
-    cv.fill_rect(x + 12, y + 74, 168, 5, INK)
-    cv.circle(x + 40, y + 82, 7, INK)
-    cv.circle(x + 150, y + 82, 7, INK)
-    cv.fill_rect(x, y + 88, w, 4, INK)
-    # red flag
-    cv.vline(x + 316, y + 6, 40, INK, 2)
-    cv.fill_rect(x + 300, y + 6, 16, 10, RED)
+    cv.fill_rect(x + 8, y + 32, 104, 22, DARKGREEN)
+    cv.rect(x + 8, y + 32, 104, 22, INK, 2)
+    for wx in range(x + 14, x + 106, 15):
+        cv.fill_rect(wx, y + 37, 9, 9, (220, 240, 200))
+    cv.fill_rect(x + 8, y + 54, 104, 4, INK)
+    cv.circle(x + 26, y + 60, 5, INK)
+    cv.circle(x + 94, y + 60, 5, INK)
+    cv.fill_rect(x, y + 66, w, 3, INK)
+    # red flag on the station
+    cv.vline(x + 190, y + 4, 26, INK, 2)
+    cv.fill_rect(x + 180, y + 4, 10, 8, RED)
 
 def scene_trump(cv, x, y, w, h):
     cv.fill_rect(x, y, w, h, SKY)
-    cv.fill_rect(x, y + h - 16, w, 16, GREEN)
+    cv.fill_rect(x, y + h - 12, w, 12, GREEN)
     # capitol dome
-    cv.fill_rect(x + 120, y + 44, 88, 34, WHITE)
-    cv.rect(x + 120, y + 44, 88, 34, INK, 2)
-    cv.ellipse(x + 164, y + 44, 34, 20, WHITE)
-    cv.ellipse(x + 164, y + 44, 34, 20, INK)
-    cv.ellipse(x + 164, y + 46, 30, 16, WHITE)
-    cv.fill_rect(x + 162, y + 18, 4, 10, INK)
-    cv.circle(x + 164, y + 16, 3, GOLD)
-    for cx in range(x + 130, x + 200, 14):
-        cv.vline(cx, y + 52, 20, INK, 2)
+    cv.fill_rect(x + 56, y + 34, 64, 26, WHITE)
+    cv.rect(x + 56, y + 34, 64, 26, INK, 2)
+    cv.ellipse(x + 88, y + 34, 26, 15, WHITE)
+    cv.ellipse(x + 88, y + 34, 26, 15, INK)
+    cv.ellipse(x + 88, y + 36, 22, 12, WHITE)
+    cv.fill_rect(x + 86, y + 14, 4, 8, INK)
+    cv.circle(x + 88, y + 12, 3, GOLD)
+    for cx in range(x + 62, x + 114, 11):
+        cv.vline(cx, y + 40, 16, INK, 2)
     # gold coin with $
-    cv.circle(x + 292, y + 66, 26, GOLD)
-    cv.circle(x + 292, y + 66, 26, INK, fill=False)
-    cv.circle(x + 292, y + 66, 20, (232, 196, 90))
-    cv.text(x + 283, y + 54, "$", INK, 3, bold=True)
+    cv.circle(x + 168, y + 46, 20, GOLD)
+    cv.circle(x + 168, y + 46, 20, INK, fill=False)
+    cv.circle(x + 168, y + 46, 15, (232, 196, 90))
+    cv.text(x + 162, y + 38, "$", INK, 2, bold=True)
     # small flags
-    for fx in (x + 30, x + 60):
-        cv.vline(fx, y + 52, 26, INK, 2)
-        cv.fill_rect(fx + 2, y + 52, 18, 6, RED)
-        cv.fill_rect(fx + 2, y + 58, 18, 6, WHITE)
-        cv.fill_rect(fx + 2, y + 64, 18, 6, NAVY)
+    for fx in (x + 12, x + 32):
+        cv.vline(fx, y + 40, 20, INK, 2)
+        cv.fill_rect(fx + 2, y + 40, 14, 5, RED)
+        cv.fill_rect(fx + 2, y + 45, 14, 5, WHITE)
+        cv.fill_rect(fx + 2, y + 50, 14, 5, NAVY)
 
 def scene_hasina(cv, x, y, w, h):
     cv.fill_rect(x, y, w, h, (222, 232, 214))
@@ -568,95 +577,152 @@ def scene_yemen(cv, x, y, w, h):
     cv.circle(x + 160, y + 16, 5, (240, 90, 30))
     cv.circle(x + 168, y + 22, 8, INK, fill=False)
 
+def scene_epstein(cv, x, y, w, h):
+    cv.fill_rect(x, y, w, h, (222, 228, 234))
+    # capitol dome, small
+    cv.fill_rect(x + 10, y + 26, 56, 26, WHITE)
+    cv.rect(x + 10, y + 26, 56, 26, INK, 2)
+    cv.ellipse(x + 38, y + 26, 20, 12, WHITE)
+    cv.ellipse(x + 38, y + 26, 20, 12, INK)
+    cv.ellipse(x + 38, y + 28, 16, 9, WHITE)
+    for cx in range(x + 16, x + 62, 10):
+        cv.vline(cx, y + 32, 16, INK, 2)
+    # bill document with red seal
+    cv.fill_rect(x + 84, y + 10, 52, 44, WHITE)
+    cv.rect(x + 84, y + 10, 52, 44, INK, 2)
+    for ly in range(y + 16, y + 40, 6):
+        cv.hline(x + 90, ly, 40, GREY, 1)
+    cv.circle(x + 122, y + 46, 7, RED)
+    cv.circle(x + 122, y + 46, 7, INK, fill=False)
+    cv.text(x + 120, y + 43, "*", WHITE, 1, bold=True)
+    # ballot box
+    cv.fill_rect(x + 148, y + 34, 34, 20, NAVY)
+    cv.rect(x + 148, y + 34, 34, 20, INK, 2)
+    cv.fill_rect(x + 156, y + 28, 18, 6, INK)
+
+def scene_riyadh(cv, x, y, w, h):
+    cv.fill_rect(x, y, w, h, (238, 214, 178))
+    cv.circle(x + 22, y + 10, 8, GOLD)
+    # skyline
+    for bx, bw, bh in [(8, 24, 30), (36, 20, 40), (60, 26, 26), (150, 22, 36), (176, 16, 28)]:
+        cv.fill_rect(x + bx, y + h - 12 - bh, bw, bh, NAVY)
+        cv.rect(x + bx, y + h - 12 - bh, bw, bh, INK, 1)
+    # tall tower hit at the top
+    cv.fill_rect(x + 92, y + 8, 30, 52, (200, 210, 220))
+    cv.rect(x + 92, y + 8, 30, 52, INK, 2)
+    for wy in range(y + 14, y + 54, 8):
+        for wx in range(x + 96, x + 118, 8):
+            cv.fill_rect(wx, wy, 4, 4, (150, 170, 190))
+    # smoke + falling debris
+    cv.circle(x + 107, y + 6, 7, LIGHTGREY)
+    cv.circle(x + 114, y + 3, 5, LIGHTGREY)
+    for dx, dy in [(84, 22), (130, 18), (124, 30), (88, 34)]:
+        cv.fill_rect(x + dx, y + dy, 4, 4, DARKRED)
+    cv.fill_rect(x, y + h - 12, w, 12, SAND)
+
 # ---------------------------------------------------------------- data
 # (num, tag, headline, summary, source, veracity, scene, panel_bg)
 PANELS_ROW1 = [
-    (1, "1 · EASTERN EUROPE · UKRAINE — WAR",
-     "Kyiv toll rises to 25 as embassies reel",
-     "Overnight toll across Ukraine reaches 25; German embassy, opera house and Dutch and Austrian missions were hit in the Dec 2 strikes.",
+    (1, "1 · UKRAINE — WAR",
+     "Kyiv toll rises to 25",
+     "Toll across Ukraine hits 25 after Dec 2 strikes; embassies hit, EU condemns.",
      "BBC", "CONFIRMED", scene_kyiv),
-    (2, "2 · EAST ASIA · CHINA — DIPLOMACY",
-     "Kim tours Tianjin on day 2 in China",
-     "Tea and a tour in Tianjin as Xi and Kim pledge closer ties. The arrival and talks were Dec 2; no departure yet.",
-     "Straits Times", "REPORTED", scene_kim),
-    (3, "3 · NORTH AMERICA · U.S. — POLITICS",
-     "Trump urges Congress: $1.5T for the military",
-     "The president presses Congress for a $1.5 trillion defence budget, a record ask for the armed forces.",
-     "Reuters", "CONFIRMED", scene_trump),
+    (2, "2 · CHINA — DIPLOMACY",
+     "Kim heads home from China",
+     "After Tianjin, Kim boards the train home from his first state visit to China.",
+     "Bloomberg", "REPORTED", scene_kim),
+    (3, "3 · U.S. — POLITICS",
+     "Trump urges $1.5T budget",
+     "President urges Congress to approve a record $1.5 trillion military budget.",
+     "Anadolu", "CONFIRMED", scene_trump),
+    (4, "4 · BANGLADESH",
+     "Hasina won't return Dec 16",
+     "Ex-PM won't return Dec 16; aide warns her execution would be shown live.",
+     "ToI", "REPORTED", scene_hasina),
+    (5, "5 · U.S. — NEW YORK",
+     "JFK Terminal 6 opens",
+     "$4.2B terminal opens, first new one since 2008; Terminal 7 closes for good.",
+     "AeroTime", "CONFIRMED", scene_jfk),
 ]
 PANELS_ROW2 = [
-    (4, "4 · SOUTH ASIA · BANGLADESH",
-     "Hasina return put off",
-     "Ex-PM will not return on Dec 16; an aide warns her execution would be shown live.",
-     "ToI", "REPORTED", scene_hasina),
-    (5, "5 · U.S. · NEW YORK",
-     "JFK Terminal 6 opens",
-     "$4.2B terminal opens Thursday, the first new one at JFK since 2008. Terminal 7 closes.",
-     "AeroTime", "CONFIRMED", scene_jfk),
-    (6, "6 · SPACE · NASA",
-     "Clipper swings by Earth",
-     "The probe uses Earth's gravity as a slingshot to Jupiter, with radar tests on the flyby.",
-     "NASA", "OFFICIAL", scene_clipper),
-    (7, "7 · MIDDLE EAST · SYRIA",
-     "US arms cleared for Syria",
-     "First US arms green light since Assad's fall, backing the new Damascus government.",
+    (6, "6 · SPACE — NASA",
+     "Clipper flies by Earth",
+     "Gravity assist tonight en route to Jupiter; radar tests on the flyby.",
+     "ScienceDaily", "REPORTED", scene_clipper),
+    (7, "7 · SYRIA — MIDEAST",
+     "US clears arms for Syria",
+     "First US arms green light since Assad's fall, backing the new government.",
      "Reuters", "CONFIRMED", scene_syria),
-    (8, "8 · U.S. · CALIFORNIA",
+    (8, "8 · CALIFORNIA — LAW",
      "California sues Kalshi",
-     "The state says the market runs illegal sports betting. AG Bonta leads the case.",
+     "AG Bonta: the prediction market runs illegal sports gambling in the state.",
      "LA Times", "CONFIRMED", scene_kalshi),
+    (9, "9 · SCIENCE — U.S.",
+     "Dire-wolf pups unveiled",
+     "Colossal unveils pups Baer and Ghost; engineered canid pack now numbers five.",
+     "Colossal", "REPORTED", scene_wolves),
+    (10, "10 · U.S. — LAW",
+     "Court clears Hasan execution",
+     "Appeals court lifts block; Army sets Saturday. It has NOT happened yet.",
+     "AP", "CONFIRMED", scene_hasan),
 ]
 PANELS_ROW3 = [
-    (9, "9 · SCIENCE · U.S.",
-     "Dire-wolf pups unveiled",
-     "Colossal unveils pups Baer and Ghost; its engineered canid pack now numbers five.",
-     "Colossal", "REPORTED", scene_wolves),
-    (10, "10 · U.S. · LAW",
-     "Court clears Hasan execution",
-     "Appeals court lifts the block on the firing-squad execution. It had not yet happened.",
-     "AP", "CONFIRMED", scene_hasan),
-    (11, "11 · EUROPE · FRANCE",
-     "Poverty at 30-year high",
-     "INSEE: the poverty rate in metropolitan France is the highest since 1996.",
+    (11, "11 · FRANCE — ECONOMY",
+     "France poverty at 30-yr high",
+     "INSEE: poverty in metropolitan France is the highest since 1996.",
      "INSEE", "OFFICIAL", scene_france),
-    (12, "12 · S. AMERICA · BOLIVIA",
-     "Tear gas in La Paz",
-     "Police disperse striking drivers with tear gas on day 3 of the transport stoppage.",
+    (12, "12 · BOLIVIA — PROTEST",
+     "La Paz tear gas",
+     "Police fire tear gas at drivers on day 3 of the La Paz transport strike.",
      "Anadolu", "CONFIRMED", scene_bolivia),
-    (13, "13 · MIDDLE EAST · YEMEN",
+    (13, "13 · YEMEN — WAR",
      "Houthi launch pad destroyed",
-     "The coalition says it hit a missile site in Hajjah after an attack aimed at Jazan.",
+     "Coalition says it destroyed a missile site in Hajjah aimed at Jazan.",
      "Al Arabiya", "REPORTED", scene_yemen),
+    (14, "14 · U.S. — SENATE",
+     "Senate passes Epstein bill",
+     "Second transparency bill heads to Trump after a unanimous Senate vote.",
+     "NPR", "CONFIRMED", scene_epstein),
+    (15, "15 · SAUDI ARABIA",
+     "Missile debris hits Riyadh",
+     "Debris from a downed Houthi cruise missile hits a tower; four injured.",
+     "Gulf News", "CONFIRMED", scene_riyadh),
 ]
 ALSO_ON = [
-    "14 Nov first month over 2C — BBC",
-    "15 Oil rally extends — Business Times",
-    "16 Persons with Disabilities Day — UN",
-    "17 World Aquatics Day 3 — World Aquatics",
-    "18 Iron Man trailer drops — Marvel",
-    "19 Egypt recovers antiquities — Gazette",
-    "20 NZ activists block railway — RNZ",
-    "21 Artificial retina in trials — Asahi",
-    "22 SOHO observatory turns 31 — EarthSky",
-    "23 Asian stocks set to gain — Bloomberg",
-    "24 Thai petrol up 0.75 baht — Nation",
-    "25 Iraq, Iran leaders talk — Al Arabiya",
-    "26 Supreme Abloh box logo — Supreme",
-    "27 Level 4 trucks for Japan — S. Titan",
+    "16 Nov first month over 2C — BBC",
+    "17 Brent $95.53, up 3rd day — Reuters",
+    "18 Mauritania boat toll over 200 — BBC",
+    "19 EU weighs Russia visa curbs",
+    "20 Nvidia counsel vs Huang — CoinDesk",
+    "21 Iran decries Bosnia move — J. Post",
+    "22 Persons with Disabilities Day — UN",
+    "23 Aquatics Day 2: Pallister WR",
+    "24 Iron Man trailer 11am ET — Marvel",
+    "25 Egypt recovers antiquities — Gazette",
+    "26 NZ activists block railway — RNZ",
+    "27 Artificial retina in trials — Asahi",
+    "28 SOHO sun observatory turns 31",
+    "29 Asian stocks set for gains",
+    "30 Thai petrol up 0.75 baht — Nation",
+    "31 Iraq, Iran leaders talk — Al Arabiya",
+    "32 Supreme Abloh box logo — Supreme",
+    "33 Level 4 trucks for Japan — S. Titan",
+    "34 EU Justice Council meets Dec 3-4",
+    "35 Libya Ghani field tenders",
 ]
 DAYPARTS = [
-    ("OVERNIGHT", "Kim tours Tianjin"),
-    ("MORNING", "JFK Terminal 6 opens"),
-    ("MIDDAY", "Europa Clipper flyby"),
-    ("AFTERNOON", "Trump seeks $1.5T"),
+    ("OVERNIGHT", "Kim heads home"),
+    ("MORNING", "Brent $95.53, up 3rd day"),
+    ("MIDDAY", "Senate passes Epstein bill"),
+    ("AFTERNOON", "Riyadh debris, 4 hurt"),
     ("EVENING", "Court clears Hasan case"),
-    ("TONIGHT", "Tear gas in La Paz"),
+    ("TONIGHT", "Clipper flyby tonight"),
 ]
 DATE_CHECK = [
-    "LEFT OUT ON PURPOSE — they broke before Thursday: Buffett's death (Dec 2) · BBC Israel-Palestine review (Dec 2) ·",
-    "elephants in Botswana (Dec 2) · wildlife crossing opened (Dec 2) · Michael Caine died Dec 1 · UN Lebanon report (Dec 2) ·",
-    "Mauritania boat toll (Dec 2) · Bassam Hassan extradition (Dec 2) · China space-weapon confirmation (Dec 2).",
-    "NOT YET: the Hasan execution itself · Kim's departure from China · Fed decides 9 Dec · India's RBI decides 4 Dec.",
+    "LEFT OUT ON PURPOSE — they broke before Thursday: UN Lebanon war-crimes report (Dec 2) · Buffett dies (Dec 2) ·",
+    "Michael Caine died Dec 1 · 41 elephants, Botswana (Dec 2) · Wallis Annenberg crossing opened Dec 2 · BBC review (Dec 2) ·",
+    "Bassam Hassan extradition (Dec 2) · Tata Sons Air India package (Dec 2) · China space-weapon confirmation (Dec 2) ·",
+    "DR Congo cobalt ban (26 Nov). NOT YET: Hasan execution (Saturday) · Kim's Pyongyang arrival · Iron Man trailer 11am ET · Clipper flyby tonight.",
 ]
 
 PILL = {"OFFICIAL": (NAVY, WHITE), "CONFIRMED": (DARKGREEN, WHITE),
@@ -682,13 +748,13 @@ def draw_panel(cv, x, y, w, h, p, img_h):
     hy = ty + 12
     for ln in hl:
         cv.text(x + 6, hy, ln, INK, 2, bold=True)
-        hy += 15
+        hy += 18
     sl = wrap(summ, (w - 12) // 6)
     assert len(sl) <= 3, "summary too long: %r -> %r" % (summ, sl)
     sy = hy + 4
     for ln in sl:
         cv.text(x + 6, sy, ln, BODY, 1)
-        sy += 9
+        sy += 10
     syy = y + h - 14
     cv.text(x + 6, syy, "SOURCE: " + src, GREY, 1)
     pw = len(ver) * 6 + 8
@@ -699,53 +765,149 @@ def map_xy(lon, lat):
     return (16 + (lon + 170) * 484.0 / 360.0,
             750 + (75 - lat) * 132.0 / 140.0)
 
-LAND_BLOBS = [  # (cx_lon, cy_lat, rx_deg, ry_deg)
-    (-100, 50, 44, 20), (-152, 64, 16, 7), (-92, 20, 10, 7),
-    (-85, 42, 18, 12), (-115, 45, 16, 12),
-    (-85, 32, 20, 9), (-42, 73, 9, 4),
-    (-60, -5, 16, 20), (-68, -32, 8, 12), (-55, -18, 10, 12),
-    (12, 52, 22, 11), (-2, 54, 4, 4), (16, 62, 7, 5),
-    (18, 8, 16, 16), (26, -18, 11, 13), (20, -5, 12, 14),
-    (44, 30, 11, 7), (45, 20, 9, 8),
-    (95, 50, 42, 17), (70, 55, 18, 10), (115, 55, 16, 10),
-    (78, 21, 8, 11), (103, 14, 9, 8), (115, -3, 10, 4),
-    (134, -25, 15, 9), (139, 37, 4, 6),
+def poly_fill(cv, pts, color):
+    """Scanline-fill a polygon given as [(x, y), ...] pixel points."""
+    ys = [p[1] for p in pts]
+    for y in range(min(ys), max(ys) + 1):
+        xs = []
+        n = len(pts)
+        for i in range(n):
+            x0, y0 = pts[i]
+            x1, y1 = pts[(i + 1) % n]
+            if (y0 <= y < y1) or (y1 <= y < y0):
+                t = (y - y0) / float(y1 - y0)
+                xs.append(x0 + t * (x1 - x0))
+        xs.sort()
+        for k in range(0, len(xs) - 1, 2):
+            cv.fill_rect(int(xs[k]), y, int(xs[k + 1]) - int(xs[k]) + 1, 1,
+                         color)
+
+# Simplified real continent outlines, as (lon, lat) polygons.
+# Hand-simplified from world geography; recognisable at map scale.
+CONTINENTS = [
+    # North America (mainland)
+    [(-168,66),(-158,58),(-152,60),(-145,60),(-140,60),(-135,58),(-130,54),
+     (-125,49),(-124,42),(-120,34),(-114,29),(-110,24),(-105,20),(-97,16),
+     (-92,15),(-87,13),(-83,9),(-80,8),(-77,8),(-80,10),(-84,12),(-88,14),
+     (-92,15),(-95,17),(-97,19),(-97,22),(-96,26),(-93,30),(-89,30),
+     (-84,30),(-81,26),(-79,32),(-76,35),(-74,39),(-70,42),(-68,44),
+     (-65,44),(-60,46),(-55,47),(-60,52),(-64,58),(-68,58),(-72,62),
+     (-78,62),(-85,66),(-92,66),(-95,69),(-110,68),(-120,69),(-130,70),
+     (-140,70),(-150,71),(-158,71),(-165,68)],
+    # Greenland
+    [(-58,64),(-52,60),(-44,60),(-40,64),(-32,68),(-25,70),(-20,70),
+     (-22,74),(-30,76),(-40,76),(-50,74),(-55,72),(-58,68)],
+    # South America
+    [(-79,9),(-77,4),(-80,-3),(-81,-6),(-77,-12),(-72,-18),(-70,-23),
+     (-70,-30),(-72,-37),(-73,-44),(-70,-52),(-66,-55),(-65,-50),
+     (-60,-45),(-55,-38),(-50,-30),(-42,-23),(-39,-17),(-35,-9),(-35,-6),
+     (-40,-3),(-44,-2),(-50,0),(-53,4),(-58,7),(-62,9),(-68,11),(-72,12),
+     (-76,10)],
+    # Africa
+    [(-17,15),(-16,20),(-11,27),(-6,33),(-1,35),(5,37),(10,37),(15,32),
+     (20,32),(25,31),(30,31),(32,31),(34,28),(36,27),(37,23),(39,20),
+     (40,15),(43,11),(48,11),(51,11),(48,5),(44,0),(40,-5),(40,-10),
+     (36,-15),(35,-20),(33,-26),(30,-30),(27,-33),(20,-35),(17,-32),
+     (15,-27),(13,-20),(12,-15),(13,-10),(12,-5),(9,4),(5,4),(0,6),
+     (-8,5),(-13,8),(-16,12)],
+    # Eurasia (with Arabia's south coast traced so Yemen/Riyadh are land)
+    [(-10,36),(-9,38),(-9,43),(-2,44),(-1,46),(-4,48),(-2,49),(0,51),
+     (2,51),(5,53),(7,54),(8,57),(10,59),(12,56),(18,56),(21,55),(24,58),
+     (24,60),(28,61),(30,62),(32,65),(35,66),(40,67),(45,68),(50,69),
+     (55,69),(60,69),(65,69),(70,72),(75,73),(80,73),(85,75),(90,75),
+     (95,76),(100,76),(105,77),(110,74),(115,73),(120,73),(125,72),
+     (130,72),(135,71),(140,72),(145,72),(150,70),(155,69),(160,69),
+     (165,67),(170,66),(175,65),(178,65),(178,62),(170,60),(163,60),
+     (158,52),(156,51),(150,59),(145,59),(142,55),(140,50),(138,46),
+     (135,43),(132,43),(129,40),(127,38),(125,35),(122,38),(120,35),
+     (118,30),(115,24),(110,20),(109,18),(108,15),(106,10),(104,9),
+     (102,7),(100,6),(98,8),(97,12),(95,15),(93,18),(91,22),(89,22),
+     (87,21),(85,19),(82,16),(80,13),(78,9),(76,9),(74,12),(72,20),
+     (70,22),(66,25),(62,25),(58,26),(55,26),(58,23),(57,20),(55,17),
+     (52,15),(49,14),(46,13),(44,12),(42,14),(40,18),(38,22),(37,26),
+     (35,29),(36,32),(36,36),(33,36),(30,36),(28,37),(26,38),(23,36),
+     (22,37),(21,39),(19,40),(18,40),(16,40),(14,42),(12,44),(10,44),
+     (8,44),(6,43),(3,43),(0,40),(-2,37),(-5,36),(-9,37)],
+    # UK
+    [(-5,50),(-3,53),(-5,56),(-4,58),(-2,57),(0,54),(1,52),(1,51),
+     (-1,50),(-4,50)],
+    # Japan
+    [(130,31),(132,33),(134,34),(136,35),(138,35),(140,36),(141,38),
+     (141,41),(143,42),(145,44),(144,44),(142,43),(141,40),(140,38),
+     (139,37),(137,35),(134,34),(132,33)],
+    # Borneo
+    [(109,1),(110,2),(113,4),(116,6),(118,6),(119,2),(117,-1),(116,-3),
+     (113,-4),(110,-3),(109,-1)],
+    # Sumatra
+    [(95,5),(97,3),(99,1),(101,-1),(103,-3),(105,-5),(106,-6),(104,-5),
+     (102,-2),(100,0),(98,2),(96,4)],
+    # Java
+    [(105,-6),(108,-7),(111,-7),(114,-8),(114,-7),(110,-6),(107,-6)],
+    # New Guinea
+    [(131,-1),(133,-2),(136,-2),(139,-3),(141,-4),(144,-6),(147,-7),
+     (150,-9),(147,-9),(144,-8),(141,-8),(138,-8),(135,-6),(132,-4)],
+    # Australia
+    [(113,-22),(114,-28),(115,-32),(115,-35),(118,-35),(122,-34),
+     (126,-32),(129,-32),(132,-32),(134,-33),(136,-35),(138,-35),
+     (140,-38),(143,-39),(146,-39),(149,-37),(150,-35),(152,-32),
+     (153,-28),(153,-25),(151,-23),(149,-20),(146,-19),(144,-16),
+     (142,-14),(142,-11),(140,-12),(138,-14),(136,-12),(134,-12),
+     (132,-12),(130,-13),(128,-14),(126,-14),(124,-15),(122,-17),
+     (120,-19),(117,-20),(114,-21)],
+    # Madagascar
+    [(44,-16),(47,-15),(50,-16),(49,-20),(47,-24),(45,-25),(44,-22),
+     (43,-18)],
+    # Iceland
+    [(-22,64),(-18,63),(-14,64),(-15,66),(-20,66),(-22,65)],
+    # New Zealand (North + South Islands)
+    [(173,-35),(175,-37),(177,-38),(178,-38),(176,-40),(174,-41),
+     (173,-40),(173,-37)],
+    [(167,-45),(169,-43),(171,-42),(173,-41),(174,-42),(172,-44),
+     (170,-46),(168,-46)],
 ]
-# (num, dot_lon, dot_lat, disc_dx, disc_dy) — disc offsets in px.
+# (num, dot_lon, dot_lat, disc_lon, disc_lat) — disc centres are explicit
+# lon/lat targets, chosen on land and spread so discs never overlap.
+# US discs are spread across the continent with leader lines to the dots.
 PINS = [
-    (1, 30.5, 50.4, 0, 0),
-    (2, 117.2, 39.1, 0, 0),
-    (3, -77.0, 38.9, -20, -8),
-    (4, -95.0, 62.0, -5, -2),
-    (5, -73.8, 40.6, 14, -14),
-    (6, -80.6, 28.4, 10, -2),
-    (7, 36.3, 33.5, 8, 0),
-    (8, -121.5, 38.6, -12, -10),
-    (9, -96.8, 32.8, 12, 12),
-    (10, -97.8, 31.1, -16, -2),
-    (11, 2.35, 48.85, -12, -6),
-    (12, -68.1, -16.5, 0, 0),
-    (13, 43.6, 15.7, -3, 0),
+    (1, 30.5, 50.4, 30.5, 50.4),
+    (2, 117.2, 39.1, 117.2, 39.1),
+    (3, -77.0, 38.9, -92, 47),
+    (4, 90.4, 23.8, 90.4, 23.8),
+    (5, -73.8, 40.6, -64, 46),
+    (6, -80.6, 28.4, -86, 32),
+    (7, 36.3, 33.5, 36.3, 33.5),
+    (8, -121.5, 38.6, -122, 48),
+    (9, -96.8, 32.8, -103, 39),
+    (10, -97.8, 31.1, -114, 34),
+    (11, 2.35, 48.85, 2.35, 48.85),
+    (12, -68.1, -16.5, -68.1, -16.5),
+    (13, 43.6, 15.7, 38, 16),
+    (14, -77.0, 38.9, -76, 50),
+    (15, 46.7, 24.6, 47, 27),
 ]
 
 def draw_map(cv, x, y, w, h):
     cv.fill_rect(x, y, w, h, PAPER)
     cv.rect(x, y, w, h, INK, 1)
-    cv.text(x + 6, y + 6, "WHERE IT HAPPENED — PINS 1–13", RED, 1, bold=True)
+    cv.text(x + 6, y + 6, "WHERE IT HAPPENED — PINS 1–15", RED, 1, bold=True)
     mx, my = x + 4, y + 18
     mw, mh = w - 8, h - 22
     cv.fill_rect(mx, my, mw, mh, SEA)
-    # land blobs (drawn in map-local coords: map_xy is absolute)
-    for clon, clat, rxd, ryd in LAND_BLOBS:
-        cx, cy = map_xy(clon, clat)
-        rx = rxd * 484.0 / 360.0
-        ry = ryd * 132.0 / 140.0
-        cv.ellipse(int(cx), int(cy), int(rx), int(ry), LAND)
+    # real continent outlines (lon/lat polygons -> map pixels)
+    for poly in CONTINENTS:
+        pts = [(int(map_xy(lon, lat)[0]), int(map_xy(lon, lat)[1]))
+               for lon, lat in poly]
+        poly_fill(cv, pts, LAND)
+        for i in range(len(pts)):
+            x0, y0 = pts[i]
+            x1, y1 = pts[(i + 1) % len(pts)]
+            cv.line(x0, y0, x1, y1, LANDLINE, 1)
     # pin discs + leader lines + dots
-    for num, dlon, dlat, ddx, ddy in PINS:
+    for num, dlon, dlat, clon, clat in PINS:
         dx, dy = map_xy(dlon, dlat)
-        px, py = int(dx) + ddx, int(dy) + ddy
-        if ddx or ddy:
+        px, py = map_xy(clon, clat)
+        px, py = int(px), int(py)
+        if (px, py) != (int(dx), int(dy)):
             cv.line(int(dx), int(dy), px, py, INK, 1)
         cv.circle(px, py, 8, WHITE)
         cv.circle(px, py, 7, RED)
@@ -760,16 +922,16 @@ def build():
     cv = Canvas(W, H, PAPER)
     # top bar
     cv.text(10, 8, "THE WORLD IN ONE DAY", RED, 2, bold=True)
-    cv.text(1024 - 10 - text_w("27 STORIES · 9 REGIONS · THU 3 DEC 2026", 1),
-            11, "27 STORIES · 9 REGIONS · THU 3 DEC 2026", INK, 1, bold=True)
+    cv.text(1024 - 10 - text_w("35 STORIES · 6 CONTINENTS · THU 3 DEC 2026", 1),
+            11, "35 STORIES · 6 CONTINENTS · THU 3 DEC 2026", INK, 1, bold=True)
     cv.hline(10, 26, 1004, INK, 2)
     # masthead
     cv.text_c(512, 32, "Thursday 3 December 2026", INK, 6, bold=True)
     # deck
-    cv.text_c(512, 80, "Kyiv toll rises to 25; Kim tours Tianjin; Trump seeks $1.5T for the military.",
+    cv.text_c(512, 80, "Kyiv toll rises to 25; Kim heads home; Senate passes Epstein files bill.",
               BODY, 2)
     # chips row
-    chips = [("27", " STORIES"), ("9", " REGIONS"), ("28", " SOURCES · 13 FIELDS")]
+    chips = [("35", " STORIES"), ("6", " CONTINENTS"), ("15", " PANELS · 20 ALSO ON")]
     for i, (num, rest) in enumerate(chips):
         bx = 10 + i * 338
         cv.fill_rect(bx, 100, 328, 22, WHITE)
@@ -789,25 +951,23 @@ def build():
             cv.vline(cx, 128, 30, INK, 1)
         cv.text(cx + 6, 132, lab, RED, 1, bold=True)
         cv.text(cx + 6, 144, ev, INK, 1)
-    # row 1: 3 large panels
+    # rows: 3 rows x 5 panels (15 panels)
     for i, p in enumerate(PANELS_ROW1):
-        draw_panel(cv, 10 + i * 338, 164, 328, 208, p, 104)
-    # row 2: 5 small panels
+        draw_panel(cv, 10 + i * 202, 164, 196, 181, p, 72)
     for i, p in enumerate(PANELS_ROW2):
-        draw_panel(cv, 10 + i * 202, 378, 196, 168, p, 60)
-    # row 3: 5 small panels
+        draw_panel(cv, 10 + i * 202, 351, 196, 181, p, 72)
     for i, p in enumerate(PANELS_ROW3):
-        draw_panel(cv, 10 + i * 202, 552, 196, 168, p, 60)
+        draw_panel(cv, 10 + i * 202, 538, 196, 181, p, 72)
     # bottom row: map + also on
     draw_map(cv, 10, 726, 496, 162)
     ax, ay, aw, ah = 516, 726, 498, 162
     cv.fill_rect(ax, ay, aw, ah, PAPER)
     cv.rect(ax, ay, aw, ah, INK, 1)
-    cv.text(ax + 6, ay + 6, "AND ALSO — STORIES 14–27", RED, 1, bold=True)
+    cv.text(ax + 6, ay + 6, "AND ALSO — STORIES 16–35", RED, 1, bold=True)
     for j, item in enumerate(ALSO_ON):
-        col, row = divmod(j, 7)
+        col, row = divmod(j, 10)
         ix = ax + 6 + col * 246
-        iy = ay + 22 + row * 19
+        iy = ay + 20 + row * 13
         cv.text(ix, iy, item, BODY, 1)
     # date check
     dx, dy, dw, dh = 10, 894, 1004, 68

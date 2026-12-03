@@ -3,7 +3,7 @@
 
 Standard library only. Deterministic: the same bytes are written on every run.
 The image itself (entry.png) was drawn in-session by draw.py, a pure-stdlib
-Python program that renders the whole front page with a 5x7 bitmap font and
+Python program that renders the whole front page with a stroke vector font and
 a hand-written PNG encoder (zlib + struct). No network, no fonts on disk.
 """
 import os
